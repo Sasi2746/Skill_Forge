@@ -1,0 +1,38 @@
+{
+  "name": "placementgpt",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "description": "PlacementGPT: AI-Powered Career Preparation & Placement Operating System",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npx -y turbo dev",
+    "dev:web": "npm -w @placementgpt/web run dev",
+    "dev:api": "npm -w @placementgpt/api run dev",
+    "build": "npx -y turbo build",
+    "lint": "npx -y turbo lint",
+    "typecheck": "npx -y turbo typecheck",
+    "db:generate": "npm -w @placementgpt/database run db:generate",
+    "db:push": "npm -w @placementgpt/database run db:push",
+    "db:migrate": "npm -w @placementgpt/database run db:migrate",
+    "db:seed": "npm -w @placementgpt/database run db:seed",
+    "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.28.1": true,
+    "prisma@6.19.3": true
+  }
+}
+
