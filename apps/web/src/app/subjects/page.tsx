@@ -4,6 +4,25 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import DashboardLayout from '@/components/DashboardLayout';
 import { dsaApi } from '@/lib/api';
+import { concepts } from '@/data/concepts';
+import { getQuestionsByTopic } from '@/data/questions';
+
+const CS_CATEGORIES = ['DBMS', 'OS', 'CN', 'OOP', 'SQL', 'SYSTEM_DESIGN'];
+
+// Fallback topics from embedded data
+const fallbackTopics = concepts
+  .filter(c => CS_CATEGORIES.includes(c.category))
+  .map(c => ({
+    id: c.slug,
+    slug: c.slug,
+    name: c.name,
+    icon: c.icon,
+    category: c.category,
+    difficulty: c.difficulty,
+    description: c.description,
+    totalQuestions: getQuestionsByTopic(c.slug).length,
+    solved: 0,
+  }));
 
 export default function SubjectsPage() {
   const [topics, setTopics] = useState<any[]>([]);
@@ -15,12 +34,18 @@ export default function SubjectsPage() {
 
   const fetchTopics = async () => {
     setLoading(true);
-    const res = await dsaApi.getTopics();
-    if (res.success && res.data) {
-      const subjectTopics = (res.data as any[]).filter((t: any) =>
-        ['DBMS', 'OS', 'CN', 'OOP', 'SQL', 'SYSTEM_DESIGN'].includes(t.category)
-      );
-      setTopics(subjectTopics);
+    try {
+      const res = await dsaApi.getTopics();
+      if (res.success && res.data) {
+        const subjectTopics = (res.data as any[]).filter((t: any) =>
+          CS_CATEGORIES.includes(t.category)
+        );
+        setTopics(subjectTopics.length > 0 ? subjectTopics : fallbackTopics);
+      } else {
+        setTopics(fallbackTopics);
+      }
+    } catch {
+      setTopics(fallbackTopics);
     }
     setLoading(false);
   };
@@ -29,8 +54,28 @@ export default function SubjectsPage() {
     setLoading(true);
     setSelectedTopic(topicSlug);
     setView('questions');
-    const res = await dsaApi.getQuestions({ topicSlug, difficulty: selectedDifficulty || undefined });
-    if (res.success && res.data) setQuestions(res.data as any[]);
+    try {
+      const res = await dsaApi.getQuestions({ topicSlug, difficulty: selectedDifficulty || undefined });
+      if (res.success && res.data && (res.data as any[]).length > 0) {
+        setQuestions(res.data as any[]);
+      } else {
+        const embedded = getQuestionsByTopic(topicSlug)
+          .filter(q => !selectedDifficulty || q.difficulty === selectedDifficulty)
+          .map(q => ({
+            id: q.id, slug: q.id, title: q.title, difficulty: q.difficulty,
+            status: 'NOT_STARTED', companyTags: q.companyTags, acceptance: 0, isEmbedded: true,
+          }));
+        setQuestions(embedded);
+      }
+    } catch {
+      const embedded = getQuestionsByTopic(topicSlug)
+        .filter(q => !selectedDifficulty || q.difficulty === selectedDifficulty)
+        .map(q => ({
+          id: q.id, slug: q.id, title: q.title, difficulty: q.difficulty,
+          status: 'NOT_STARTED', companyTags: q.companyTags, acceptance: 0, isEmbedded: true,
+        }));
+      setQuestions(embedded);
+    }
     setLoading(false);
   };
 
@@ -47,6 +92,24 @@ export default function SubjectsPage() {
 
   return (
     <DashboardLayout>
+      {/* Learn First Banner */}
+      <Link href="/learn" style={{ textDecoration: 'none' }}>
+        <div className="card card-interactive" style={{
+          marginBottom: 'var(--space-lg)',
+          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.1))',
+          border: '1px solid rgba(16, 185, 129, 0.3)',
+          display: 'flex', alignItems: 'center', gap: 'var(--space-md)',
+        }}>
+          <span style={{ fontSize: '2rem' }}>📖</span>
+          <div>
+            <div style={{ fontWeight: 700, color: 'var(--color-text-primary)' }}>Master CS Subjects</div>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
+              Learn DBMS, OS, CN, OOP, and System Design with rich theory and examples →
+            </div>
+          </div>
+        </div>
+      </Link>
+
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-lg)', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
         <div>
@@ -59,16 +122,23 @@ export default function SubjectsPage() {
             {view === 'topics' ? '📚 Core CS Subjects' : `📝 ${selectedTopic ? topics.find(t => t.slug === selectedTopic)?.name || '' : ''} Questions`}
           </h1>
         </div>
-        {view === 'questions' && (
-          <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
-            {['', 'EASY', 'MEDIUM', 'HARD'].map(d => (
-              <button key={d} className={`btn btn-sm ${selectedDifficulty === d ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => { setSelectedDifficulty(d); if (selectedTopic) fetchQuestions(selectedTopic); }}>
-                {d || 'All'}
-              </button>
-            ))}
-          </div>
-        )}
+        <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
+          {view === 'questions' && (
+            <>
+              {['', 'EASY', 'MEDIUM', 'HARD'].map(d => (
+                <button key={d} className={`btn btn-sm ${selectedDifficulty === d ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => { setSelectedDifficulty(d); if (selectedTopic) fetchQuestions(selectedTopic); }}>
+                  {d || 'All'}
+                </button>
+              ))}
+            </>
+          )}
+          {view === 'questions' && selectedTopic && (
+            <Link href={`/learn/${selectedTopic}`} className="btn btn-sm btn-secondary">
+              📖 Learn
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* Topics Grid */}
@@ -89,15 +159,14 @@ export default function SubjectsPage() {
                   <div style={{ display: 'flex', gap: 'var(--space-sm)', marginTop: 'var(--space-sm)', alignItems: 'center' }}>
                     <span className="badge badge-primary" style={{ fontSize: '10px' }}>{categoryLabels[topic.category] || topic.category}</span>
                     <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>{topic.totalQuestions} questions</span>
+                    <Link href={`/learn/${topic.slug}`} onClick={e => e.stopPropagation()}
+                      style={{ fontSize: 'var(--text-xs)', color: 'var(--color-primary)' }}>
+                      📖 Learn
+                    </Link>
                   </div>
                 </div>
               </div>
             ))
-          )}
-          {!loading && topics.length === 0 && (
-            <div className="card" style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 'var(--space-3xl)' }}>
-              <p style={{ color: 'var(--color-text-muted)' }}>Core CS subjects will appear here once the database is seeded.</p>
-            </div>
           )}
         </div>
       )}
@@ -111,7 +180,7 @@ export default function SubjectsPage() {
             </div>
           ) : questions.length > 0 ? (
             questions.map((q: any) => (
-              <Link key={q.id} href={`/dsa/${q.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Link key={q.id} href={q.isEmbedded ? `/learn/${selectedTopic}` : `/dsa/${q.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <div className="question-row">
                   <div className={`question-status ${q.status === 'SOLVED' ? 'solved' : q.status === 'ATTEMPTED' ? 'attempted' : ''}`}>
                     {q.status === 'SOLVED' ? '✓' : ''}
@@ -126,14 +195,14 @@ export default function SubjectsPage() {
                     </div>
                   </div>
                   <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', flexShrink: 0 }}>
-                    {q.acceptance > 0 ? `${q.acceptance.toFixed(0)}%` : '—'}
+                    {q.acceptance > 0 ? `${q.acceptance.toFixed(0)}%` : q.isEmbedded ? 'MCQ' : '—'}
                   </span>
                 </div>
               </Link>
             ))
           ) : (
             <p style={{ padding: 'var(--space-xl)', textAlign: 'center', color: 'var(--color-text-muted)' }}>
-              No questions found for this topic yet. Check back soon! 🔧
+              No questions found for this topic yet. <Link href={`/learn/${selectedTopic}`} style={{ color: 'var(--color-primary)' }}>Learn the concept →</Link>
             </p>
           )}
         </div>

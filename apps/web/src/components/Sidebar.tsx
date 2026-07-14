@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { section: 'Main', items: [
     { href: '/dashboard', icon: '📊', label: 'Dashboard' },
+    { href: '/learn', icon: '📖', label: 'Learn Concepts' },
     { href: '/mentor', icon: '🤖', label: 'AI Mentor' },
     { href: '/roadmap', icon: '🗺️', label: 'My Roadmap' },
   ]},
@@ -13,6 +14,7 @@ const navItems = [
     { href: '/dsa', icon: '🧮', label: 'DSA Practice' },
     { href: '/aptitude', icon: '🧠', label: 'Aptitude' },
     { href: '/subjects', icon: '📚', label: 'Core Subjects' },
+    { href: '/demo-test', icon: '📝', label: 'Demo Test' },
     { href: '/workspace', icon: '💻', label: 'Code Editor' },
   ]},
   { section: 'Career', items: [

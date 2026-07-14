@@ -1,22 +1,22 @@
 import Link from 'next/link';
 
 const features = [
-  { icon: '🧮', title: 'DSA Practice', description: 'Topic-wise coding challenges with AI-powered code review, hints, and detailed solutions across 15+ categories.', color: 'var(--color-primary-light)' },
-  { icon: '🤖', title: 'AI Career Mentor', description: 'Chat with your personal AI mentor for guidance on DSA concepts, career advice, interview strategies, and study planning.', color: 'var(--color-secondary-light)' },
-  { icon: '📋', title: 'Smart Roadmaps', description: 'AI-generated personalized learning paths based on your target company, skill level, and timeline.', color: 'var(--color-success-light)' },
-  { icon: '📄', title: 'Resume Analyzer', description: 'Upload your resume for AI-powered ATS scoring, keyword analysis, and section-by-section improvement suggestions.', color: 'var(--color-warning-light)' },
-  { icon: '🎯', title: 'Mock Interviews', description: 'AI-driven technical, HR, and behavioral interview simulations with real-time feedback and scoring.', color: 'var(--color-danger-light)' },
-  { icon: '📊', title: 'Progress Analytics', description: 'Track your learning with streaks, heatmaps, skill proficiency charts, and placement readiness scoring.', color: 'var(--color-info-light)' },
-  { icon: '🏢', title: 'Company Prep', description: 'Dedicated preparation guides for 50+ companies with hiring process breakdowns, past questions, and tips.', color: 'var(--color-primary-light)' },
-  { icon: '💻', title: 'Code Workspace', description: 'Embedded Monaco code editor with multi-language support, test case runner, and AI-powered code hints.', color: 'var(--color-secondary-light)' },
+  { icon: '📖', title: 'Learn First', description: 'Master every CS concept with rich theory, code examples, complexity analysis, and interview tips — before solving a single problem.', color: 'var(--color-primary-light)' },
+  { icon: '📝', title: 'Demo Tests', description: 'Take timed mock tests anytime to assess your readiness. Get instant results with category-wise breakdown and weak area analysis.', color: 'var(--color-secondary-light)' },
+  { icon: '🧮', title: 'DSA Practice', description: 'Topic-wise coding challenges with AI-powered code review, hints, and detailed solutions across 15+ categories.', color: 'var(--color-success-light)' },
+  { icon: '🤖', title: 'AI Career Mentor', description: 'Chat with your personal AI mentor for guidance on DSA concepts, career advice, interview strategies, and study planning.', color: 'var(--color-warning-light)' },
+  { icon: '📋', title: 'Smart Roadmaps', description: 'AI-generated personalized learning paths based on your target company, skill level, and timeline.', color: 'var(--color-danger-light)' },
+  { icon: '📄', title: 'Resume Analyzer', description: 'Upload your resume for AI-powered ATS scoring, keyword analysis, and section-by-section improvement suggestions.', color: 'var(--color-info-light)' },
+  { icon: '🎯', title: 'Mock Interviews', description: 'AI-driven technical, HR, and behavioral interview simulations with real-time feedback and scoring.', color: 'var(--color-primary-light)' },
+  { icon: '📊', title: 'Progress Analytics', description: 'Track your learning with streaks, heatmaps, skill proficiency charts, and placement readiness scoring.', color: 'var(--color-secondary-light)' },
   { icon: '🧠', title: 'Aptitude Training', description: 'Practice quantitative, logical reasoning, and verbal ability with timed quizzes and detailed explanations.', color: 'var(--color-success-light)' },
 ];
 
 const stats = [
-  { value: '500+', label: 'Coding Problems' },
-  { value: '50+', label: 'Company Guides' },
-  { value: '15+', label: 'DSA Topics' },
-  { value: '100%', label: 'AI-Powered' },
+  { value: '25+', label: 'CS Topics' },
+  { value: '100+', label: 'Practice Questions' },
+  { value: '10', label: 'Subject Areas' },
+  { value: '100%', label: 'Placement Ready' },
 ];
 
 export default function LandingPage() {
@@ -42,13 +42,13 @@ export default function LandingPage() {
         <div className="hero-bg" />
         <div className="hero-content">
           <div className="hero-badge">
-            ✨ AI-Powered Career Operating System
+            ✨ No University Materials Needed
           </div>
           <h1>
-            Your Personal <span className="gradient-text">AI Placement Mentor</span> From Day One
+            Your <span className="gradient-text">Complete CS Placement</span> Preparation Platform
           </h1>
           <p>
-            Stop juggling 10 different platforms. PlacementGPT combines DSA practice, aptitude training, resume building, mock interviews, and AI mentoring into one intelligent ecosystem that adapts to you.
+            Learn every CS concept, practice with 100+ questions, and test your readiness — all in one place. Built so students can get placed without needing any university materials.
           </p>
           <div className="hero-actions">
             <Link href="/register" className="btn btn-primary btn-xl">

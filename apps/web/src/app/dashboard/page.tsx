@@ -123,6 +123,8 @@ export default function DashboardPage() {
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
             {[
+              { href: '/learn', icon: '📖', label: 'Learn Concepts', desc: 'Master theory before practice' },
+              { href: '/demo-test', icon: '📝', label: 'Take Demo Test', desc: 'Test your placement readiness' },
               { href: '/dsa', icon: '🧮', label: 'Practice DSA Problems', desc: 'Solve coding challenges' },
               { href: '/mentor', icon: '🤖', label: 'Ask AI Mentor', desc: 'Get personalized guidance' },
               { href: '/roadmap', icon: '🗺️', label: 'View Roadmap', desc: 'Follow your learning path' },

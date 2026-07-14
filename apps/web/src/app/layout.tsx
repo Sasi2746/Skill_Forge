@@ -1,10 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a0b0f",
+};
+
 export const metadata: Metadata = {
-  title: "PlacementGPT — AI-Powered Career Preparation & Placement OS",
-  description: "Your AI career mentor for placement preparation. Personalized roadmaps, DSA practice, resume analysis, mock interviews, and company-specific preparation — all in one intelligent platform.",
-  keywords: ["placement preparation", "DSA practice", "campus placement", "AI mentor", "resume builder", "mock interview", "coding practice", "career guidance"],
+  title: "PlacementGPT — Complete CS Placement Preparation Platform",
+  description: "Learn every CS concept, practice with 100+ questions, and test your placement readiness — all without university materials. DSA, DBMS, OS, CN, OOP, Aptitude & more.",
+  keywords: ["placement preparation", "DSA practice", "campus placement", "learn CS concepts", "demo test", "coding practice", "DBMS", "operating systems", "computer networks", "aptitude"],
 };
 
 export default function RootLayout({
@@ -13,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>{children}</body>
     </html>
   );
